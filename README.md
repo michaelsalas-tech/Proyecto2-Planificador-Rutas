@@ -1,18 +1,7 @@
 # Proyecto 2 | Planificador de rutas para inspecciones técnicas
 
-Aplicación didáctica en Python para encontrar caminos mínimos en una instalación industrial ficticia. Modela 12 ubicaciones y 17 conexiones bidireccionales con pesos en metros. Las posiciones del dibujo son esquemáticas, no representan una escala física. Los bloqueos y cambios de peso duran durante la sesión.
+Aplicación de escritorio en Python con interfaz gráfica Tkinter que modela una instalación industrial como un grafo no dirigido y ponderado en metros, y calcula la ruta de distancia mínima entre dos ubicaciones mediante el algoritmo de Dijkstra. Permite además bloquear o habilitar conexiones, modificar su distancia en metros y restaurar la red original durante la sesión.
 
-## Ejecutar
-
-Requisitos: Python 3.10 o posterior con Tkinter (incluido normalmente en el instalador oficial de Python para Windows). No requiere paquetes externos ni internet. En Debian/Ubuntu puede ser necesario instalar `python3-tk`.
-
-Desde la carpeta que contiene `main.py`:
-
-```bash
-python main.py
-```
-
-En Windows también se puede usar `py main.py`. Seleccione origen y destino, calcule y seleccione una conexión en la tabla o en el dibujo. Use **Bloquear / habilitar** para cambiar su disponibilidad o **Cambiar metros** para modificar su peso. La ruta se recalcula automáticamente. **Restaurar red original** recupera todos los pesos y habilita los caminos.
 
 ## Arquitectura orientada a objetos
 
@@ -57,15 +46,65 @@ Se verificó también el arranque de la GUI, el bloqueo, el caso sin ruta y la r
 ## Colaboración y uso de IA
 
 Propuesta de responsabilidades (completar con nombres y contribuciones reales):
-- Integrante 1: modelo de grafo y datos.
-- Integrante 2: algoritmo de Dijkstra y justificación.
-- Integrante 3: interfaz gráfica e integración.
-- Integrante 4: pruebas, documentación y coordinación de la demostración.
+- Aleja: modelo de grafo y datos.
+- Maicol: algoritmo de Dijkstra y justificación.
+- Santiago: interfaz gráfica e integración.
+- Maicol: pruebas, documentación y coordinación de la demostración.
 
 Se utilizó ChatGPT para crear una base de código, diseñar la interfaz y preparar pruebas. Durante la revisión se corrigió una expectativa de prueba que ignoraba el empate entre dos rutas de 135 m. El equipo debe revisar, ejecutar y modificar el código, registrar sus propias contribuciones y documentar cualquier corrección adicional. No se atribuye a integrantes ninguna contribución que aún no hayan realizado.
 
-Crear un repositorio GitHub compartido, incluir estos archivos, invitar a los cuatro integrantes y al usuario **DnelZpt**, tal como exige el enunciado. Cada integrante debe realizar contribuciones auténticas. No se ha creado ni publicado el repositorio desde este proyecto.
 
-## Sustentación (máximo 15 minutos, incluidas preguntas)
+---
 
-Propuesta: problema y grafo (2 min), Dijkstra (3 min), arquitectura y GUI (2 min), demostración de casos normal, bloqueado, sin ruta e inválido (4 min), pruebas, IA y contribuciones reales (1 min), preguntas (3 min). Ejecutar la aplicación en vivo; las capturas no sustituyen la demostración.
+##  DEPENDENCIAS
+
+El proyecto **no utiliza librerías externas** (no requiere instalar paquetes con `pip` ni conexión a internet).
+
+Todas las dependencias empleadas pertenecen a la biblioteca estándar de Python:
+
+* `tkinter` (`ttk`, `messagebox`): interfaz gráfica de usuario (`interfaz.py`).
+* `dataclasses`: definición de estructuras de datos en `grafo.py` y `dijkstra.py`.
+* `heapq`: cola de prioridad para el algoritmo de Dijkstra (`dijkstra.py`).
+* `math`: validación de distancias finitas y manejo de infinito (`grafo.py`, `dijkstra.py`, `test_rutas.py`).
+* `os` y `sys`: resolución de la ruta del proyecto al iniciar (`main.py`).
+* `unittest`: pruebas unitarias incluidas (`test_rutas.py`).
+
+**Instalación:**
+* No es necesario ejecutar ningún comando de instalación de dependencias externas.
+* En Windows, `tkinter` viene incluido en la instalación estándar de Python. En sistemas Linux basados en Debian/Ubuntu, si `tkinter` no estuviera disponible, puede instalarse con:
+
+```bash
+sudo apt install python3-tk
+```
+
+---
+
+##  EJECUCIÓN DE LA APLICACIÓN
+
+* **Versión de Python requerida:** Python **3.7 o superior** con soporte para Tkinter (compatible con `@dataclass` y el uso de diccionarios ordenados; verificado en Python 3.8.10).
+* **Abrir una terminal en la carpeta del proyecto:** abre PowerShell, Símbolo del sistema (CMD) o una terminal y navega hasta la carpeta raíz del repositorio (donde se encuentra `main.py`):
+
+```bash
+cd ruta/a/Proyecto2-Planificador-Rutas
+```
+
+* **Comando exacto para ejecutar la aplicación:**
+
+```bash
+python main.py
+```
+
+*(En Windows también puede ejecutarse `py main.py` si está disponible el lanzador de Python, o abrir el archivo `ejecutar.bat`).*
+
+* **Cómo iniciar el programa:** al ejecutar el comando anterior se abrirá automáticamente la ventana **Planificador de rutas | Inspecciones técnicas**, que carga la red industrial y muestra una ruta mínima inicial calculada.
+
+---
+
+## DATOS DE PRUEBA
+
+* **Origen de los datos:** las ubicaciones y conexiones ya vienen **incluidas directamente en el código** dentro del archivo `datos.py` (no es necesario cargar archivos externos ni ejecutar scripts aparte para generarlos).
+* **Cómo se cargan:** `datos.py` define la lista `UBICACIONES` (12 puntos industriales identificados de la `A` a la `L`, con nombre y coordenadas esquemáticas) y la lista `CONEXIONES` (17 tramos bidireccionales con su distancia en metros). Al iniciar la aplicación, la función `crear_grafo()` construye automáticamente el grafo en memoria con estos datos.
+* **Cómo utilizarlos para probar el programa:**
+  1. Selecciona un **Origen** y un **Destino** en los menús desplegables y pulsa **Calcular ruta mínima** (la ruta se actualiza también al cambiar la selección).
+  2. Selecciona cualquier conexión en la tabla lateral o haciendo clic sobre ella en el mapa para probar **Bloquear / habilitar** (simular cierres de paso) o **Cambiar metros** (editar el peso del tramo).
+  3. Usa **Restaurar red original** para restablecer todas las conexiones y distancias iniciales definidas en `datos.py`.
